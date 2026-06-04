@@ -1,0 +1,19 @@
+name: pipeline
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu latest
+
+    steps:
+      -name: Clonar repostitorio
+      uses: actions/checkout@v2
+
+      -name: Ejecutar comandos Linux
+      run: 
+        echo "Iniciando CI"
+        mkdir test-ci
+        cd test-ci
+        echo "Archivo creado" > archivo.txt
+        cat archivo.txt
